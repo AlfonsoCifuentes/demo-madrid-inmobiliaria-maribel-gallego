@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maribel Gallego Inmobiliaria | Alpedrete · Sierra Noroeste Madrid</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Open+Sans:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --white: #FFFFFF;
+      --terra: #C4663A;
+      --terra-dark: #A0502C;
+      --bg: #F7F5F2;
+      --text: #1A1A1A;
+      --text-muted: #666;
+      --border: #E5DDD5;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--white); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(17,17,17,0.95); backdrop-filter: blur(8px);
+    }
+    .nav-logo { font-family: 'Raleway', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); letter-spacing: 0.05em; }
+    .nav-logo em { color: var(--terra); font-style: normal; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--terra); }
+    .nav-cta { background: var(--terra); color: var(--white); padding: 0.6rem 1.4rem; border-radius: 2px; text-decoration: none; font-size: 0.9rem; font-weight: 700; transition: background 0.2s; font-family: 'Raleway', sans-serif; }
+    .nav-cta:hover { background: var(--terra-dark); }
+
+    .hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,17,17,0.80) 0%, rgba(17,17,17,0.35) 100%); }
+    .hero-content { position: relative; z-index: 1; max-width: 620px; padding: 0 4rem; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--terra); color: var(--white);
+      padding: 0.35rem 0.9rem; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero-content h1 {
+      font-family: 'Raleway', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 1.2rem;
+    }
+    .hero-content p { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 2.5rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-terra { background: var(--terra); color: var(--white); padding: 0.9rem 2.2rem; font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: transform 0.2s, background 0.2s; }
+    .btn-terra:hover { background: var(--terra-dark); transform: translateY(-2px); }
+    .btn-outline { border: 2px solid rgba(255,255,255,0.6); color: var(--white); padding: 0.9rem 2.2rem; font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: border-color 0.2s; }
+    .btn-outline:hover { border-color: var(--white); }
+
+    .stats-bar {
+      background: var(--black); display: flex; justify-content: center;
+      gap: 0; flex-wrap: wrap;
+    }
+    .stat-item {
+      flex: 1; min-width: 200px; text-align: center; padding: 1.8rem 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      color: var(--white);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 2.2rem; color: var(--terra); line-height: 1; }
+    .stat-lbl { font-size: 0.8rem; opacity: 0.7; margin-top: 0.3rem; }
+
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Raleway', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--text); line-height: 1.1; margin-bottom: 1.2rem; }
+    .section-subtitle { font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; max-width: 600px; }
+
+    .propiedades { background: var(--bg); }
+    .prop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .prop-card { background: var(--white); border-radius: 2px; overflow: hidden; transition: box-shadow 0.25s, transform 0.25s; border: 1px solid var(--border); }
+    .prop-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.12); transform: translateY(-4px); }
+    .prop-img { height: 220px; overflow: hidden; }
+    .prop-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .prop-card:hover .prop-img img { transform: scale(1.04); }
+    .prop-body { padding: 1.5rem; }
+    .prop-price { font-family: 'Raleway', sans-serif; font-weight: 900; font-size: 1.5rem; color: var(--text); margin-bottom: 0.4rem; }
+    .prop-name { font-weight: 600; font-size: 1rem; color: var(--text); margin-bottom: 0.4rem; }
+    .prop-loc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.3rem; }
+    .prop-features { display: flex; gap: 1.2rem; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 0.8rem; }
+    .prop-feat { display: flex; align-items: center; gap: 0.3rem; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img img { width: 100%; height: 480px; object-fit: cover; border-radius: 2px; }
+    .about-text ul { margin-top: 1.5rem; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .about-text li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.95rem; }
+    .check { color: var(--terra); font-size: 1.1rem; flex-shrink: 0; }
+
+    .servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+    .serv-card { background: var(--bg); padding: 1.8rem; border-radius: 2px; border-left: 3px solid var(--terra); }
+    .serv-card h3 { font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; color: var(--text); }
+    .serv-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+    .contact { background: var(--black); }
+    .contact .section-tag { color: var(--terra); }
+    .contact .section-title { color: var(--white); }
+    .contact .section-subtitle { color: rgba(255,255,255,0.7); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-icon { width: 44px; height: 44px; background: rgba(196,102,58,0.15); border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-icon svg { width: 22px; height: 22px; stroke: var(--terra); fill: none; stroke-width: 1.8; }
+    .info-item h4 { color: var(--white); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .info-item p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    input, textarea, select { width: 100%; padding: 0.9rem 1rem; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.15); color: var(--white); font-family: 'Open Sans', sans-serif; font-size: 0.9rem; border-radius: 2px; transition: border-color 0.2s; }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.4); }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--terra); }
+    select option { background: var(--black); color: var(--white); }
+    textarea { min-height: 120px; resize: vertical; }
+    .btn-form { background: var(--terra); color: var(--white); border: none; padding: 0.9rem; font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+    .btn-form:hover { background: var(--terra-dark); }
+
+    footer { background: rgba(0,0,0,0.95); color: rgba(255,255,255,0.5); text-align: center; padding: 2rem; font-size: 0.85rem; }
+    footer span { color: var(--terra); }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hero-content { padding: 0 1.5rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .stats-bar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Maribel <em>Gallego</em> Inmobiliaria</div>
+    <ul class="nav-links">
+      <li><a href="#propiedades">Propiedades</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#contacto" class="nav-cta">Consultar propiedad</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Sierra Noroeste · Alpedrete · Madrid</div>
+      <h1>Tu hogar ideal en la Sierra de Madrid</h1>
+      <p>Especialistas en compraventa y alquiler en Alpedrete, Collado Villalba y la Sierra Noroeste. Calidad de vida a 40 minutos de Madrid.</p>
+      <div class="hero-btns">
+        <a href="#propiedades" class="btn-terra">Ver propiedades</a>
+        <a href="#contacto" class="btn-outline">Vender mi casa</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">+300</div>
+      <div class="stat-lbl">propiedades gestionadas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-lbl">años en la zona</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-lbl">clientes satisfechos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">45 días</div>
+      <div class="stat-lbl">tiempo medio de venta</div>
+    </div>
+  </div>
+
+  <section class="propiedades" id="propiedades">
+    <div class="container">
+      <div class="section-tag">Propiedades destacadas</div>
+      <h2 class="section-title">Las mejores oportunidades de la Sierra</h2>
+      <p class="section-subtitle">Casas, chalets y apartamentos en Alpedrete, Collado Villalba y alrededores.</p>
+      <div class="prop-grid">
+        <div class="prop-card">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=75" alt="Chalet Sierra">
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">395.000 €</div>
+            <div class="prop-name">Chalet independiente con piscina</div>
+            <div class="prop-loc">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Alpedrete, Madrid
+            </div>
+            <div class="prop-features">
+              <div class="prop-feat">4 hab.</div>
+              <div class="prop-feat">3 baños</div>
+              <div class="prop-feat">280 m²</div>
+              <div class="prop-feat">800 m² parcela</div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=75" alt="Casa adosada">
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">285.000 €</div>
+            <div class="prop-name">Adosado en urbanización privada</div>
+            <div class="prop-loc">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Collado Villalba, Madrid
+            </div>
+            <div class="prop-features">
+              <div class="prop-feat">3 hab.</div>
+              <div class="prop-feat">2 baños</div>
+              <div class="prop-feat">160 m²</div>
+              <div class="prop-feat">Piscina comunit.</div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-card">
+          <div class="prop-img">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=75" alt="Piso luminoso">
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">195.000 €</div>
+            <div class="prop-name">Piso luminoso con vistas al pinar</div>
+            <div class="prop-loc">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Guadarrama, Madrid
+            </div>
+            <div class="prop-features">
+              <div class="prop-feat">2 hab.</div>
+              <div class="prop-feat">1 baño</div>
+              <div class="prop-feat">85 m²</div>
+              <div class="prop-feat">Garaje</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <div class="section-tag">Qué hacemos</div>
+      <h2 class="section-title">Servicio inmobiliario completo</h2>
+      <div class="servicios-grid">
+        <div class="serv-card">
+          <h3>Compraventa</h3>
+          <p>Gestión integral de la operación: valoración, marketing, negociación y cierre notarial.</p>
+        </div>
+        <div class="serv-card">
+          <h3>Alquiler gestionado</h3>
+          <p>Captamos inquilinos solventes, redactamos contratos y gestionamos incidencias por ti.</p>
+        </div>
+        <div class="serv-card">
+          <h3>Valoración gratuita</h3>
+          <p>Tasación profesional de tu propiedad sin coste. Precio de mercado actualizado y realista.</p>
+        </div>
+        <div class="serv-card">
+          <h3>Asesoramiento legal</h3>
+          <p>Tramitamos toda la documentación: notas simples, certificados energéticos, plusvalía.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" style="background: var(--bg);">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Maribel Gallego equipo">
+        </div>
+        <div class="about-text">
+          <div class="section-tag">Sobre nosotros</div>
+          <h2 class="section-title">Maribel Gallego, tu agente de confianza</h2>
+          <p class="section-subtitle">Con más de 12 años en el mercado inmobiliario de la Sierra Noroeste, Maribel y su equipo conocen cada calle, cada urbanización y cada oportunidad de la zona.</p>
+          <ul>
+            <li><span class="check">✔</span> Especialista exclusiva en Sierra Noroeste de Madrid</li>
+            <li><span class="check">✔</span> Red de contactos locales: notarios, abogados, tasadores</li>
+            <li><span class="check">✔</span> Fotografía profesional y home staging incluidos</li>
+            <li><span class="check">✔</span> Publicación en todos los portales: Idealista, Fotocasa, Habitaclia</li>
+            <li><span class="check">✔</span> Comisión solo en caso de éxito</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="section-tag">Contacto</div>
+      <h2 class="section-title">Hablemos de tu propiedad</h2>
+      <p class="section-subtitle">Primera consulta sin compromiso. Cuéntanos qué buscas o qué quieres vender.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Oficina principal</h4>
+              <p>Alpedrete, Sierra Noroeste de Madrid</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.36 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.29 6.29l1.41-1.41a2 2 0 012.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Teléfono</h4>
+              <p>+34 91 XXX XX XX</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <h4>Horario de atención</h4>
+              <p>Lun – Sáb: 9:00 – 20:00<br>Domingos con cita previa</p>
+            </div>
+          </div>
+        </div>
+        <form onsubmit="return false;">
+          <input type="text" placeholder="Nombre completo" required>
+          <input type="tel" placeholder="Teléfono" required>
+          <select>
+            <option value="">¿Qué necesitas?</option>
+            <option>Quiero comprar</option>
+            <option>Quiero vender</option>
+            <option>Quiero alquilar</option>
+            <option>Valoración gratuita</option>
+          </select>
+          <textarea placeholder="Cuéntanos más sobre lo que buscas..."></textarea>
+          <button type="submit" class="btn-form">Solicitar consulta gratuita</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <span>Maribel Gallego Inmobiliaria</span> · Alpedrete, Madrid · Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>
